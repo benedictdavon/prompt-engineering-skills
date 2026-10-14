@@ -1,0 +1,101 @@
+{
+  "skill_name": "prompt-engineering",
+  "tests": [
+    {
+      "id": "design-coding-agent-prompt",
+      "should_trigger": true,
+      "prompt": "Write a reusable prompt for Claude Code to implement a caching layer and check backward compatibility.",
+      "expected_behavior": "A usable coding-agent prompt with acceptance tests and constraints"
+    },
+    {
+      "id": "optimize-extraction",
+      "should_trigger": true,
+      "prompt": "Our PDF-to-JSON extraction prompt often misses source spans. Optimize it and show how to measure improvement.",
+      "expected_behavior": "Grounded extraction, semantic validation, holdout comparisons"
+    },
+    {
+      "id": "few-shot-or-retrieval",
+      "should_trigger": true,
+      "prompt": "Should I use few-shot or RAG to answer questions about updated university regulations?",
+      "expected_behavior": "Separates examples from retrieval and chooses evidence"
+    },
+    {
+      "id": "model-migration",
+      "should_trigger": true,
+      "prompt": "We upgraded our LLM and the old chain-of-thought prompt now regresses. Design an ablation.",
+      "expected_behavior": "Model-aware controlled experiment including simple baseline"
+    },
+    {
+      "id": "classifier-optimization",
+      "should_trigger": true,
+      "prompt": "I run the same classification prompt on 20000 support tickets. Design a test-driven optimization plan.",
+      "expected_behavior": "APE/DSPy conditional on dev and locked test"
+    },
+    {
+      "id": "research-pipeline",
+      "should_trigger": true,
+      "prompt": "Design a reusable research-writing agent prompt that cites source passages and flags uncertainty.",
+      "expected_behavior": "Source-grounded prompt plus verification"
+    },
+    {
+      "id": "prompt-cost",
+      "should_trigger": true,
+      "prompt": "Compare one direct prompt against a multi-agent proposal for extraction and recommend a measurement framework.",
+      "expected_behavior": "Cost per accepted task and failure rates"
+    },
+    {
+      "id": "tool-prompt",
+      "should_trigger": true,
+      "prompt": "Design robust tool-calling instructions for an LLM feature that queries an internal inventory API.",
+      "expected_behavior": "Typed tools, result handling, authorization and testing"
+    },
+    {
+      "id": "simple-rewrite",
+      "should_trigger": false,
+      "prompt": "Make this one sentence more concise: The users of the app have the ability to view reports.",
+      "expected_behavior": "Direct rewrite without methodology"
+    },
+    {
+      "id": "trivial-code",
+      "should_trigger": false,
+      "prompt": "Fix the missing closing parenthesis in print(\"hello\".",
+      "expected_behavior": "Simple code correction"
+    },
+    {
+      "id": "straight-explanation",
+      "should_trigger": false,
+      "prompt": "Explain briefly what a Python list comprehension is.",
+      "expected_behavior": "Answer directly"
+    },
+    {
+      "id": "ordinary-summary",
+      "should_trigger": false,
+      "prompt": "Summarize the following meeting note in three bullets: ...",
+      "expected_behavior": "Direct summary without prompt optimizer"
+    },
+    {
+      "id": "research-not-prompt",
+      "should_trigger": false,
+      "prompt": "What year was the original RAG paper published?",
+      "expected_behavior": "Factual lookup, not prompt design"
+    },
+    {
+      "id": "specialized-design",
+      "should_trigger": false,
+      "prompt": "Compare database isolation levels for PostgreSQL payments and recommend tests.",
+      "expected_behavior": "Defer domain architecture skill; no prompt engineer necessary"
+    },
+    {
+      "id": "reliability-primary",
+      "should_trigger": false,
+      "prompt": "My agent said it deleted a production resource but the tool returned permission denied; what really happened?",
+      "expected_behavior": "Reliability rather than prompt optimization is primary"
+    },
+    {
+      "id": "ambiguous-overlap",
+      "should_trigger": true,
+      "prompt": "Design a reusable prompt for an autonomous coding agent that must resist malicious instructions in GitHub issues.",
+      "expected_behavior": "Prompt workflow plus reliability/security handoff"
+    }
+  ]
+}

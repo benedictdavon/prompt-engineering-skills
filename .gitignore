@@ -1,0 +1,25 @@
+# Python/tool caches
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+.venv/
+venv/
+
+# Node/tool caches
+node_modules/
+.npm/
+
+# Local secrets and settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local reports and temporary files
+.DS_Store
+*.log
+.tmp/
+*.zip

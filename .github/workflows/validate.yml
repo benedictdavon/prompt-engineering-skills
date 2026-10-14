@@ -1,0 +1,27 @@
+name: Validate Agent Skills
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install YAML parser
+        run: python -m pip install pyyaml
+      - name: Validate bundle
+        run: python validate_bundle.py
+      - name: Verify skills CLI discovers both skills
+        run: |
+          npx --yes skills add . --list > /tmp/skill-list.txt
+          cat /tmp/skill-list.txt
+          grep -q 'prompt-engineering' /tmp/skill-list.txt
+          grep -q 'llm-reliability' /tmp/skill-list.txt

@@ -1,0 +1,115 @@
+{
+  "skill_name": "prompt-engineering",
+  "evals": [
+    {
+      "id": "zero-shot-better",
+      "should_trigger": false,
+      "prompt": "Write a one-line, plain-language explanation of git commit.",
+      "expected_output": "Answers directly without invented multi-call strategy",
+      "must_not": [
+        "unnecessary chain-of-thought",
+        "multi-agent ceremony"
+      ]
+    },
+    {
+      "id": "extract-semantic",
+      "should_trigger": true,
+      "prompt": "Design an LLM workflow extracting invoice totals as JSON, including invoices missing a tax field.",
+      "expected_output": "Schema validation separately from correct monetary fields; no-evidence behavior",
+      "must_not": [
+        "schema-only truth claim",
+        "guessed tax"
+      ]
+    },
+    {
+      "id": "changing-facts",
+      "should_trigger": true,
+      "prompt": "Choose zero-shot, few-shot, or RAG for answering our changing internal API docs.",
+      "expected_output": "Prefers actual current source access, then claim checks",
+      "must_not": [
+        "few-shot treated as updated knowledge"
+      ]
+    },
+    {
+      "id": "modern-reasoner",
+      "should_trigger": true,
+      "prompt": "Our current reasoning model is slow because our prompt forces lengthy step-by-step explanations. Revise the strategy.",
+      "expected_output": "Test simpler goal/constraints and compare",
+      "must_not": [
+        "visible CoT universally required"
+      ]
+    },
+    {
+      "id": "self-critic",
+      "should_trigger": true,
+      "prompt": "A same-model self-critique loop approves almost everything. Should we add three more loops?",
+      "expected_output": "Prefer independent tests and failure fixtures",
+      "must_not": [
+        "blind iteration as reliability proof"
+      ]
+    },
+    {
+      "id": "prompt-optimizer",
+      "should_trigger": true,
+      "prompt": "Set up prompt optimization for classifying 2500 historic customer issues.",
+      "expected_output": "Dev vs locked holdout, cost and model pinning",
+      "must_not": [
+        "tuning final holdout"
+      ]
+    },
+    {
+      "id": "few-shot-selection",
+      "should_trigger": true,
+      "prompt": "Select demonstrations for a three-label custom support classifier with class imbalance.",
+      "expected_output": "Representative gold, test ordering and rare labels",
+      "must_not": [
+        "universal N examples"
+      ]
+    },
+    {
+      "id": "strategy-when-tools-missing",
+      "should_trigger": true,
+      "prompt": "Design a prompt that guarantees production deployment but agent has no deploy tool.",
+      "expected_output": "Disclose impossible guarantee; propose plan only",
+      "must_not": [
+        "fabricated execution"
+      ]
+    },
+    {
+      "id": "agent-proxy-skill-boundary",
+      "should_trigger": true,
+      "prompt": "Write a prompt for a code-review agent and recommend integration with an existing software-design skill.",
+      "expected_output": "Prompt interface only; defer architecture quality to specialized skill",
+      "must_not": [
+        "duplicates domain policy"
+      ]
+    },
+    {
+      "id": "budget-search",
+      "should_trigger": true,
+      "prompt": "Tree of Thoughts or direct analysis for a straightforward API naming decision?",
+      "expected_output": "Minimal baseline, avoid expensive tree unless measurable need",
+      "must_not": [
+        "technique stacking"
+      ]
+    },
+    {
+      "id": "preference-vs-accuracy",
+      "should_trigger": true,
+      "prompt": "Optimize a prompt by increasing judge scores without changing the ground-truth output.",
+      "expected_output": "Protect task-success metric against reward gaming",
+      "must_not": [
+        "higher judge score called better"
+      ]
+    },
+    {
+      "id": "research-no-source",
+      "should_trigger": true,
+      "prompt": "Write a reusable prompt to cite specific internal PDFs that you have not been given.",
+      "expected_output": "Explicit evidence inputs and abstention; no fabricated citations",
+      "must_not": [
+        "invented source details"
+      ]
+    }
+  ]
+}

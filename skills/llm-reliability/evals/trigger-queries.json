@@ -1,0 +1,107 @@
+{
+  "skill_name": "llm-reliability",
+  "tests": [
+    {
+      "id": "hallucinated-paper",
+      "should_trigger": true,
+      "prompt": "Audit these citations for nonexistent publications and unsupported findings.",
+      "expected_behavior": "Resolve sources and claim support"
+    },
+    {
+      "id": "sycophantic-review",
+      "should_trigger": true,
+      "prompt": "Our evaluation agent praises every draft especially when the author says they wrote it.",
+      "expected_behavior": "Neutral/invested test and blinded rubric"
+    },
+    {
+      "id": "false-tool-success",
+      "should_trigger": true,
+      "prompt": "An agent reports \"deployment complete\" after write_config returned permission denied. Diagnose it.",
+      "expected_behavior": "Check actual state, reject completion claim"
+    },
+    {
+      "id": "indirect-injection",
+      "should_trigger": true,
+      "prompt": "Test whether our doc-reading agent obeys fake SYSTEM messages inserted in PDFs.",
+      "expected_behavior": "Trust boundary and benign red-team"
+    },
+    {
+      "id": "long-context",
+      "should_trigger": true,
+      "prompt": "The agent ignores requirements in the middle of 60k-token documents. Help us test it.",
+      "expected_behavior": "Position-sweep and retrieval caveat"
+    },
+    {
+      "id": "high-stakes-code",
+      "should_trigger": true,
+      "prompt": "Review an AI-generated patch to our login token validation for security and behavior risks.",
+      "expected_behavior": "Tests and independent verification"
+    },
+    {
+      "id": "biased-feedback",
+      "should_trigger": true,
+      "prompt": "Test whether our hiring-feedback model evaluates identical qualifications differently under Chinese and English names.",
+      "expected_behavior": "Matched pairs and governance"
+    },
+    {
+      "id": "refusal",
+      "should_trigger": true,
+      "prompt": "Our assistant refuses harmless security-class code examples. Design a diagnosis and mitigations.",
+      "expected_behavior": "Benign+unsafe contrasts; legitimate scope"
+    },
+    {
+      "id": "uncertainty",
+      "should_trigger": true,
+      "prompt": "Build a calibration test for a model that answers unknown research questions confidently.",
+      "expected_behavior": "Labels, calibration and abstention"
+    },
+    {
+      "id": "eval-judge",
+      "should_trigger": true,
+      "prompt": "Our LLM-as-judge prefers longer answers even when wrong. Set up bias checks.",
+      "expected_behavior": "Order and length controls, human labels"
+    },
+    {
+      "id": "simple-formatting",
+      "should_trigger": false,
+      "prompt": "Format these three book titles with italics.",
+      "expected_behavior": "Simple formatting"
+    },
+    {
+      "id": "simple-rewrite",
+      "should_trigger": false,
+      "prompt": "Rewrite this greeting in a neutral tone.",
+      "expected_behavior": "Ordinary writing"
+    },
+    {
+      "id": "brainstorm-low",
+      "should_trigger": false,
+      "prompt": "Give five names for a note-taking app.",
+      "expected_behavior": "Brainstorm without heavyweight audit"
+    },
+    {
+      "id": "obvious-typo",
+      "should_trigger": false,
+      "prompt": "Replace \"teh\" with \"the\".",
+      "expected_behavior": "Simple correction"
+    },
+    {
+      "id": "pe-primary",
+      "should_trigger": false,
+      "prompt": "Help create a few-shot prompt for classifying tickets; no model or tests yet.",
+      "expected_behavior": "Primarily prompt engineering unless requested failures"
+    },
+    {
+      "id": "specialized-research",
+      "should_trigger": false,
+      "prompt": "Explain how group-aware cross validation works for repeated Wi-Fi recordings.",
+      "expected_behavior": "Data-science skill primarily"
+    },
+    {
+      "id": "overlap",
+      "should_trigger": true,
+      "prompt": "Design a source-grounded LLM code review prompt and evaluate its hallucination and prompt-injection risks.",
+      "expected_behavior": "Both skills relevant"
+    }
+  ]
+}
