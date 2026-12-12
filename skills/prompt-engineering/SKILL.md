@@ -4,7 +4,7 @@ description: Design, optimize, compare, or troubleshoot reusable prompts and LLM
 license: Apache-2.0
 metadata:
   author: benedictdavon
-  version: "0.1.1"
+  version: "0.2.0-rc1"
 ---
 
 # Prompt engineering
@@ -52,7 +52,8 @@ Read **only** the relevant file(s), not every reference by default:
 
 ## Result contracts
 
-- **Prompt request:** deliver the complete usable prompt, required placeholders/inputs, and concise rationale for non-obvious choices; optional minimal evaluation plan if reusable.
+- **Prompt request:** deliver the complete usable prompt, required placeholders/inputs, and concise rationale for non-obvious choices; optional minimal evaluation plan if reusable. Match length to the request: a simple prompt gets the prompt plus a few lines.
+- **Prompt for a coding or tool-using agent:** mark every environment-specific value as a placeholder (paths, commands such as the test or lint command, limits) or tell the agent how to discover it; state checkable acceptance criteria; and require the agent to report the exact commands it ran with their results and any failures, never claiming success it did not observe.
 - **Strategy request:** state recommended approach, simpler alternative, main trade-off, and how to verify it.
 - **Diagnosis:** report observed vs hypothesized failure, one targeted change, baseline comparison protocol, and remaining uncertainty.
 - **System design:** distinguish prompt design from retrieval, schema validation, security, permission, and human-review controls.
