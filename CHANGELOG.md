@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.0 — 2026-12-15
 
 - Put evidence binding and exact output contracts in the entry points. Move the extended workflow and reliability diagnosis to references. Restore the offline bundle validator.
 
