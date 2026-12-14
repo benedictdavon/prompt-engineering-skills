@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Put evidence binding and exact output contracts in the entry points. Move the extended workflow and reliability diagnosis to references. Restore the offline bundle validator.
+
 ## 0.1.1 — 2026-10-14
 
 - Reviewed installation commands against the Agent Skills specification and the `skills` CLI documentation.

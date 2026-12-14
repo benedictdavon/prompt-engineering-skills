@@ -5,8 +5,8 @@
 - Required README, license, both `SKILL.md` files, reference files and evaluation suites.
 - YAML frontmatter parse, names, descriptions and matching folder names.
 - Self-contained reference paths within each skill.
-- Broken relative Markdown links, JSON schemas, positive/negative trigger fixtures, unique test IDs.
-- Size budgets, inadvertent secrets/private keys, and generated-cache hygiene.
+- Reachable local Markdown references, fixture fields, positive/negative trigger fixtures and unique test IDs.
+- Entry length and bracketed citation identifiers. Secret scanning and repository hygiene need separate checks.
 - The research notes contain eight nonempty documents.
 
 These checks do **not** verify that the factual references are correct or that any particular model will invoke the skill.

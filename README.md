@@ -85,7 +85,7 @@ Each skill is self-contained for installation: its `SKILL.md` links only to file
 python3 validate_bundle.py
 ```
 
-The validator checks skill metadata, fixture structure, internal links, citation identifiers, and basic repository hygiene. GitHub Actions also runs a CLI discovery check. **These checks are not model-behavior evaluations.** The scenario fixtures have not been run as controlled with/without-skill comparisons. See [validation scope](docs/validation-scope.md) and the [latest report](VALIDATION_REPORT.md).
+The validator checks skill metadata, fixture structure, skill reference links and bracketed citation identifiers. GitHub Actions also runs a CLI discovery check. **These checks are not model-behavior evaluations.** The scenario fixtures have not been run as controlled with/without-skill comparisons. See [validation scope](docs/validation-scope.md) and the [latest report](VALIDATION_REPORT.md).
 
 ## Publish to GitHub
 
